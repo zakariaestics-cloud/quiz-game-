@@ -1,0 +1,62 @@
+<script>
+
+const questions = [
+ {
+    category: "religious",
+    question: "What is the name of the prophet of Islam?",
+    choices: ["Moses", "Muhammad", "Abraham"],
+    answer: "Muhammad",
+  },
+ {
+    category: "sport related",
+    question: "How to score a soccer goal?",
+    choices: ["Kick the ball", "Head the ball", "Use your hands"],
+    answer: "Kick the ball",
+  },
+ {
+    category: "tech",
+    question: "What is the full form of HTML?",
+    choices: ["Hyper Text Markup Language", "Hyperlinks and Text Markup Language","Hacker of Text"],
+    answer: "Hyper Text Markup Language",
+  },
+ {
+    category: "sentimental",
+    question: "How long it takes to love someone?",
+    choices: ["one month", "one year", "A lifetime"],
+    answer: "A lifetime",
+  },
+ {
+    category: "music related",
+    question: "which singer is known for being a strong lyricist?",
+    choices: ["Drake", "Eminem", "Kendrick Lamar"],
+    answer: "Eminem",
+  },
+  
+];
+// Get a random question from the questions array
+function getRandomQuestion(questions){
+  // Generate a random index  }
+    const randomIndex = Math.floor(Math.random() * questions.length); 
+    let qcm = questions[randomIndex];
+    return qcm;
+}
+
+ // Get a random choice from the selected question's choices
+function getRandomComputerChoice(randChoice){
+  const randomIndex = Math.floor(Math.random() * randChoice.length);
+  return randChoice[randomIndex];
+}
+// This one returns the whether the computer's choice is correct or not
+function getResults(objQ, CompChoice){
+  if (objQ.answer == CompChoice){
+    return "The computer's choice is correct!";
+  }else{
+    return `The computer's choice is wrong. The correct answer is: ${objQ.answer}`;
+  }
+}
+// I printed the results
+let printedQuestion = getRandomQuestion(questions);
+let randChoice = getRandomComputerChoice(printedQuestion.choices);
+console.log("The question: "+printedQuestion.question);
+console.log(randChoice);
+console.log(getResults(printedQuestion, randChoice));
